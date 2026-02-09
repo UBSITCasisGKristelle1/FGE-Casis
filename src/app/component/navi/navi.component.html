@@ -1,0 +1,34 @@
+<nav class="navbar">
+  <div class="navbar-container">
+    <a routerLink="/" class="navbar-brand">
+      <span class="brand-icon">FGE</span>
+      <span class="brand-text">Application</span>
+    </a>
+
+    <button class="navbar-toggler" (click)="toggleNavbar()" [class.active]="isNavbarOpen">
+      <span class="hamburger"></span>
+      <span class="hamburger"></span>
+      <span class="hamburger"></span>
+    </button>
+
+    <div class="navbar-menu" [class.active]="isNavbarOpen">
+      <ul class="navbar-nav">
+        <li class="nav-item">
+          <a routerLink="/" routerLinkActive="active" [routerLinkActiveOptions]="{exact: true}" class="nav-link" (click)="closeNavbar()">
+            Home
+          </a>
+        </li>
+        <li class="nav-item">
+          <a routerLink="/profile" routerLinkActive="active" class="nav-link" (click)="closeNavbar()">
+            Profile
+          </a>
+        </li>
+        <li class="nav-item">
+          <a routerLink="/registration" routerLinkActive="active" class="nav-link" (click)="closeNavbar()">
+            Registration
+          </a>
+        </li>
+      </ul>
+    </div>
+  </div>
+</nav>

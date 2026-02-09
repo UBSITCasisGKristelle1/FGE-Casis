@@ -1,0 +1,54 @@
+<div class="profile-container">
+  <div class="profile-card">
+    <div class="profile-header">
+      <div class="profile-avatar">
+        {{ user.name.charAt(0).toUpperCase() }}
+      </div>
+      <div class="profile-title">
+        <h1>{{ user.name }}</h1>
+        <p class="profession">{{ user.profession }}</p>
+      </div>
+    </div>
+
+    <div class="profile-content">
+      <section class="profile-section">
+        <h2>Contact Information</h2>
+        <div class="info-item">
+          <label>Email:</label>
+          <span>{{ user.email }}</span>
+        </div>
+        <div class="info-item">
+          <label>Location:</label>
+          <span>{{ user.location }}</span>
+        </div>
+      </section>
+
+      <section class="profile-section">
+        <h2>Personal Information</h2>
+        <div class="info-item">
+          <label>Age:</label>
+          <span>{{ user.age }} years old</span>
+        </div>
+        <div class="info-item">
+          <label>Member Since:</label>
+          <span>{{ user.joinDate }}</span>
+        </div>
+      </section>
+
+      <section class="profile-section">
+        <h2>Biography</h2>
+        <p class="bio-text">{{ user.bio }}</p>
+      </section>
+
+      <section class="profile-section">
+        <h2>Profile ID</h2>
+        <div class="info-item">
+          <label>User ID:</label>
+          <span>#{{ user.id }}</span>
+        </div>
+      </section>
+    </div>
+  </div>
+</div>
+
+<router-outlet></router-outlet>

@@ -1,0 +1,134 @@
+<div class="registration-container">
+  <div class="registration-card">
+    <h1>User Registration</h1>
+    
+    <form [formGroup]="registerForm" (ngSubmit)="onSubmit()">
+      <div class="form-row">
+        <div class="form-group">
+          <label for="firstName">First Name *</label>
+          <input type="text" id="firstName" class="form-control" formControlName="firstName" placeholder="Enter first name">
+          <small class="error-text" *ngIf="registerForm.get('firstName')?.hasError('required') && registerForm.get('firstName')?.touched">
+            First name is required
+          </small>
+        </div>
+
+        <div class="form-group">
+          <label for="lastName">Last Name *</label>
+          <input type="text" id="lastName" class="form-control" formControlName="lastName" placeholder="Enter last name">
+          <small class="error-text" *ngIf="registerForm.get('lastName')?.hasError('required') && registerForm.get('lastName')?.touched">
+            Last name is required
+          </small>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label for="username">Username *</label>
+        <input type="text" id="username" class="form-control" formControlName="username" placeholder="Enter username (min 4 characters)">
+        <small class="error-text" *ngIf="registerForm.get('username')?.hasError('required') && registerForm.get('username')?.touched">
+          Username is required
+        </small>
+        <small class="error-text" *ngIf="registerForm.get('username')?.hasError('minlength') && registerForm.get('username')?.touched">
+          Username must be at least 4 characters
+        </small>
+      </div>
+
+      <div class="form-group">
+        <label for="email">Email Address *</label>
+        <input type="email" id="email" class="form-control" formControlName="email" placeholder="Enter email address">
+        <small class="error-text" *ngIf="registerForm.get('email')?.hasError('required') && registerForm.get('email')?.touched">
+          Email is required
+        </small>
+        <small class="error-text" *ngIf="registerForm.get('email')?.hasError('email') && registerForm.get('email')?.touched">
+          Please enter a valid email
+        </small>
+      </div>
+
+      <div class="form-group">
+        <label for="password">Password *</label>
+        <input type="password" id="password" class="form-control" formControlName="password" placeholder="Enter password (min 6 characters)">
+        <small class="error-text" *ngIf="registerForm.get('password')?.hasError('required') && registerForm.get('password')?.touched">
+          Password is required
+        </small>
+        <small class="error-text" *ngIf="registerForm.get('password')?.hasError('minlength') && registerForm.get('password')?.touched">
+          Password must be at least 6 characters
+        </small>
+      </div>
+
+      <div class="form-row">
+        <div class="form-group">
+          <label for="age">Age *</label>
+          <input type="number" id="age" class="form-control" formControlName="age" placeholder="Enter age">
+          <small class="error-text" *ngIf="registerForm.get('age')?.hasError('required') && registerForm.get('age')?.touched">
+            Age is required
+          </small>
+          <small class="error-text" *ngIf="registerForm.get('age')?.hasError('min') && registerForm.get('age')?.touched">
+            You must be at least 18 years old
+          </small>
+        </div>
+
+        <div class="form-group">
+          <label for="dob">Date of Birth *</label>
+          <input type="date" id="dob" class="form-control" formControlName="dob">
+          <small class="error-text" *ngIf="registerForm.get('dob')?.hasError('required') && registerForm.get('dob')?.touched">
+            Date of birth is required
+          </small>
+        </div>
+      </div>
+
+      <div class="form-row">
+        <div class="form-group">
+          <label for="country">Country *</label>
+          <select id="country" class="form-select" formControlName="country">
+            <option value="">Select a country</option>
+            <option value="US">United States</option>
+            <option value="CA">Canada</option>
+            <option value="UK">United Kingdom</option>
+            <option value="AU">Australia</option>
+            <option value="IN">India</option>
+          </select>
+          <small class="error-text" *ngIf="registerForm.get('country')?.hasError('required') && registerForm.get('country')?.touched">
+            Country is required
+          </small>
+        </div>
+
+        <div class="form-group">
+          <label for="gender">Gender *</label>
+          <select id="gender" class="form-select" formControlName="gender">
+            <option value="">Select gender</option>
+            <option value="male">Male</option>
+            <option value="female">Female</option>
+            <option value="other">Other</option>
+          </select>
+          <small class="error-text" *ngIf="registerForm.get('gender')?.hasError('required') && registerForm.get('gender')?.touched">
+            Gender is required
+          </small>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label for="accountType">Account Type *</label>
+        <select id="accountType" class="form-select" formControlName="accountType">
+          <option value="">Select account type</option>
+          <option value="personal">Personal</option>
+          <option value="business">Business</option>
+          <option value="developer">Developer</option>
+        </select>
+        <small class="error-text" *ngIf="registerForm.get('accountType')?.hasError('required') && registerForm.get('accountType')?.touched">
+          Account type is required
+        </small>
+      </div>
+
+      <div class="form-group checkbox">
+        <input type="checkbox" id="terms" formControlName="terms">
+        <label for="terms">I agree to the terms and conditions *</label>
+        <small class="error-text" *ngIf="registerForm.get('terms')?.hasError('required') && registerForm.get('terms')?.touched">
+          You must agree to the terms
+        </small>
+      </div>
+
+      <button type="submit" class="btn btn-primary" [disabled]="!registerForm.valid">
+        Register
+      </button>
+    </form>
+  </div>
+</div>
